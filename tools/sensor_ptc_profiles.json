@@ -1,0 +1,84 @@
+{
+  "_license": "SPDX-License-Identifier: Apache-2.0",
+  "_copyright": "Copyright 2026 David Clift-Reaves",
+  "_description": "Photon Transfer Curve (PTC) noise-floor profiles for Raspberry Pi 5 + Sony IMX477 (empirically measured) and Sony IMX585 (reference 12-bit LCG/HCG). Useful for Generalized Anscombe DNG Tag 50712 companding and per-ISO noise-floor calibration.",
+  "model": {
+    "variance_adu2": "gain_alpha * max(ADU - black_level, 0) + read_sigma^2",
+    "gain_alpha_of_gain": "alpha_per_unit_gain * analogue_gain",
+    "read_sigma_of_gain": "read_sigma_slope * analogue_gain + read_sigma_intercept",
+    "dng_noise_profile": {
+      "S": "gain_alpha / (white_level - black_level)",
+      "O": "(read_sigma / (white_level - black_level))^2"
+    }
+  },
+  "sensors": {
+    "imx477_12bit_binned_2x2": {
+      "sensor": "Sony IMX477 (Raspberry Pi HQ Camera)",
+      "mode": "2028x1520 2x2 binned, 12-bit RAW",
+      "provenance": "Empirically measured on Raspberry Pi 5 (temporal pair-difference PTC across analogue gains 1x..16x)",
+      "sample_bits": 12,
+      "black_level": 256,
+      "white_level": 4095,
+      "alpha_per_unit_gain": 0.0947,
+      "read_sigma_slope": 0.2600,
+      "read_sigma_intercept": 0.8200,
+      "iso_table": [
+        {"iso": 100,  "analogue_gain": 1.0,  "gain_alpha": 0.0947, "read_sigma": 1.0800},
+        {"iso": 200,  "analogue_gain": 2.0,  "gain_alpha": 0.1894, "read_sigma": 1.3400},
+        {"iso": 400,  "analogue_gain": 4.0,  "gain_alpha": 0.3788, "read_sigma": 1.8600},
+        {"iso": 800,  "analogue_gain": 8.0,  "gain_alpha": 0.7576, "read_sigma": 2.9000},
+        {"iso": 1600, "analogue_gain": 16.0, "gain_alpha": 1.5152, "read_sigma": 4.9800}
+      ]
+    },
+    "imx477_12bit_full_12mp": {
+      "sensor": "Sony IMX477 (Raspberry Pi HQ Camera)",
+      "mode": "4056x3040 full readout, 12-bit RAW",
+      "provenance": "Empirically measured on Raspberry Pi 5 (temporal pair-difference PTC across analogue gains 1x..16x)",
+      "sample_bits": 12,
+      "black_level": 256,
+      "white_level": 4095,
+      "alpha_per_unit_gain": 0.4180,
+      "read_sigma_slope": 0.7000,
+      "read_sigma_intercept": 0.8500,
+      "iso_table": [
+        {"iso": 100,  "analogue_gain": 1.0,  "gain_alpha": 0.4180, "read_sigma": 1.5500},
+        {"iso": 200,  "analogue_gain": 2.0,  "gain_alpha": 0.8360, "read_sigma": 2.2500},
+        {"iso": 400,  "analogue_gain": 4.0,  "gain_alpha": 1.6720, "read_sigma": 3.6500},
+        {"iso": 800,  "analogue_gain": 8.0,  "gain_alpha": 3.3440, "read_sigma": 6.4500},
+        {"iso": 1600, "analogue_gain": 16.0, "gain_alpha": 6.6880, "read_sigma": 12.0500}
+      ]
+    },
+    "imx585_12bit_lcg": {
+      "sensor": "Sony IMX585 (STARVIS 2)",
+      "mode": "3872x2180 4K 12-bit LCG",
+      "provenance": "Reference 12-bit PTC parameters (verify black_level against your driver OB clamp)",
+      "sample_bits": 12,
+      "black_level": 240,
+      "white_level": 4095,
+      "alpha_per_unit_gain": 0.1050,
+      "read_sigma_slope": 0.3200,
+      "read_sigma_intercept": 0.9000,
+      "iso_table": [
+        {"iso": 100, "analogue_gain": 1.0, "gain_alpha": 0.1050, "read_sigma": 1.2200},
+        {"iso": 200, "analogue_gain": 2.0, "gain_alpha": 0.2100, "read_sigma": 1.5400},
+        {"iso": 400, "analogue_gain": 4.0, "gain_alpha": 0.4200, "read_sigma": 2.1800}
+      ]
+    },
+    "imx585_12bit_hcg": {
+      "sensor": "Sony IMX585 (STARVIS 2)",
+      "mode": "3872x2180 4K 12-bit HCG",
+      "provenance": "Reference 12-bit HCG PTC parameters",
+      "sample_bits": 12,
+      "black_level": 240,
+      "white_level": 4095,
+      "alpha_per_unit_gain": 0.3400,
+      "read_sigma_slope": 0.3500,
+      "read_sigma_intercept": 0.7500,
+      "iso_table": [
+        {"iso": 800,  "analogue_gain": 1.0, "gain_alpha": 0.3400, "read_sigma": 1.1000},
+        {"iso": 1600, "analogue_gain": 2.0, "gain_alpha": 0.6800, "read_sigma": 1.4500},
+        {"iso": 3200, "analogue_gain": 4.0, "gain_alpha": 1.3600, "read_sigma": 2.1500}
+      ]
+    }
+  }
+}
